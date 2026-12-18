@@ -19,9 +19,23 @@ div, h1 {
 </head>
 <body>
     <h1>Accueil</h1>
-    <div class="grand">Bonjour</div>
+    <div id="hello" class="grand">Bonjour</div>
     <div>D'Jo</div>
-    <p> Il fait beau aujourdh'ui     <span id="invite" class="grand">ça va-t-y ?</span>
+    <p> Il fait beau aujourd'hui     <span id="invite" class="grand">ça va-t-y ?</span>
 </p>
+<script>
+    console.log('coucou');
+    let bd = document.getElementById("hello");
+    bd.addEventListener("click",changeBonjour);
+
+    function changeBonjour(e){
+        console.log(this.className); // affiche la classe de monElement
+        console.log(e.currentTarget === this); // affiche `true`
+        let m = this.innerHTML;
+        if(m=="CIAO")this.innerHTML="BONJOUR";
+        else this.innerHTML="CIAO";
+    }
+
+</script>
 </body>
 </html>
